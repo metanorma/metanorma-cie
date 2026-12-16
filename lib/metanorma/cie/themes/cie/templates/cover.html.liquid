@@ -1,0 +1,25 @@
+<section class="title-section cie-cover" aria-label="Cover">
+  <div class="cie-cover-head">
+    <div class="cie-cover-logo">
+      {% if publisher_logos %}
+      <div class="cie-cover-mark">{% for logo in publisher_logos %}{{ logo }}{% endfor %}</div>
+      {% endif %}
+      <div class="cie-cover-name">
+        <span>International Commission on Illumination</span>
+        <span>Commission Internationale de l'Eclairage</span>
+        <span>Internationale Beleuchtungskommission</span>
+      </div>
+    </div>
+    <div class="cie-cover-meta">
+      {% if isbn %}<p class="cie-cover-isbn">ISBN {{ isbn | escape }}</p>{% endif %}
+      {% if doi %}<p class="cie-cover-doi">DOI: {{ doi | escape }}</p>{% endif %}
+    </div>
+  </div>
+
+  {% if doctype_display %}<div class="cie-cover-type">{{ doctype_display | escape }}</div>{% endif %}
+  {% if title %}<div class="cie-cover-title"><span>{{ title | escape }}</span></div>{% endif %}
+
+  <div class="cie-cover-bottom">
+    {% if doc_id %}<p class="cie-cover-identifier">{{ doc_id | escape }}</p>{% endif %}
+  </div>
+</section>

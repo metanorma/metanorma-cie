@@ -1,0 +1,73 @@
+= Metanorma CIE
+
+Metanorma flavour for publications of the International Commission on
+Illumination (CIE). It produces Metanorma XML, CIE-branded HTML and PDF,
+covering CIE Technical Notes, Technical Reports, International Standards,
+Position Statements and conference proceedings, including CIE documents
+co-published with ISO and/or IEC.
+
+== Document types and identifiers
+
+The flavour derives the primary CIE identifier from `:doctype:`,
+`:docnumber:` and the publication year (`:copyright-year:` or
+`:published-date:`):
+
+[cols="2,3"]
+|===
+| Attributes | Identifier
+
+| `:doctype: technical-note`
+| `CIE TN 001:2014`
+
+| `:doctype: technical-report`
+| `CIE 015:2023`
+
+| `:doctype: international-standard`, `:language: en`
+| `CIE S 017/E:2020`
+
+| `:doctype: international-standard`, `:partnumber: 1`, `:language: en`
+| `CIE S 014-1/E:2019`
+
+| `:doctype: position-statement`
+| `CIE PS 001:2021`
+
+| `:doctype: proceedings`, `:docnumber: 051`
+| `CIE x051:2025`
+|===
+
+=== Co-publication with ISO and IEC
+
+* `:copublisher: ISO` (or `IEC`, or a list for more than one) produces the
+  CIE-led joint identifier, e.g. `CIE ISO 11664-1:2019` or
+  `CIE IEC 017.4-1987`.
+* `:iso-reference: ISO 11664-1:2019` produces the identical-to-ISO identifier,
+  e.g. `CIE S 014-1/E:2019 (ISO 11664-1:2019)`.
+* `:iec-identifier: IEC 62471:2006` produces the CIE/IEC dual-published
+  identifier, e.g. `CIE S 009:2002/IEC 62471:2006`.
+* `:docidentifier-additional: ISO:ISO/CIE 11664-1:2019` adds further typed
+  identifiers to the bibliographic record.
+* An explicit `:docidentifier:` overrides the generated identifier.
+
+Other metadata attributes: `:isbn:`, `:doi:` (emitted as a DOI URI),
+`:edition:`, `:docstage:` / `:docsubstage:`, `:partnumber:`.
+
+== Languages
+
+The CIE's official languages for standards are English, French and German
+(`:language: en`, `:language: fr`, `:language: de`). The flavour ships
+localised labels, stage names and document-type names for all three, and the
+identifier language code is derived from the document language (`/E`, `/F`,
+`/G`).
+
+== Build
+
+[source,sh]
+----
+bundle install
+bundle exec ruby -Ilib -e 'require "metanorma-cie"; require "metanorma/cli"; Metanorma::Cli.start(ARGV)' -- \
+  compile --agree-to-terms --no-install-fonts -x html,pdf sources/cie-tn-001-2014.adoc
+----
+
+The HTML engine uses the flavor's `themes/cie` theme (CIE logo, cover layout,
+palette); the PDF engine applies `lib/isodoc/cie/cie.xsl` over the ISO
+international-standard stylesheet.
