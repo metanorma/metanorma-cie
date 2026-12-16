@@ -1,0 +1,70 @@
+bibliography: Références
+termsdef: Terminologie
+formula: Équation
+doctype_dict:
+  technical-note: Note technique
+  technical-report: Rapport technique
+  international-standard: Norme internationale
+  standard: Norme internationale
+  position-statement: Déclaration de position
+  proceedings: Actes
+  conference-proceedings: Actes
+  tutorial: Tutoriel
+  supplement: Supplément
+  corrigendum: Corrigendum
+stage_dict:
+  "40":
+    technical-note: Projet de note technique
+    technical-report: Projet de rapport technique
+    international-standard: Projet de norme internationale
+    standard: Projet de norme internationale
+    position-statement: Projet de déclaration de position
+    proceedings: Projet d'actes
+    conference-proceedings: Projet d'actes
+  "50":
+    technical-note: Projet final de note technique
+    technical-report: Projet final de rapport technique
+    international-standard: Projet final de norme internationale
+    standard: Projet final de norme internationale
+    position-statement: Projet final de déclaration de position
+    proceedings: Projet final d'actes
+    conference-proceedings: Projet final d'actes
+  "60":
+    technical-note: Note technique
+    technical-report: Rapport technique
+    international-standard: Norme internationale
+    standard: Norme internationale
+    position-statement: Déclaration de position
+    proceedings: Actes
+    conference-proceedings: Actes
+stage_draft_variants:
+  Projet de note technique:
+    coverpage: PROJET<br/>de note technique
+    firstpage: PROJET de note technique
+  Projet final de note technique:
+    coverpage: PROJET FINAL<br/>de note technique
+    firstpage: PROJET FINAL de note technique
+  Projet de rapport technique:
+    coverpage: PROJET<br/>de rapport technique
+    firstpage: PROJET de rapport technique
+  Projet final de rapport technique:
+    coverpage: PROJET FINAL<br/>de rapport technique
+    firstpage: PROJET FINAL de rapport technique
+  Projet de déclaration de position:
+    coverpage: PROJET<br/>de déclaration de position
+    firstpage: PROJET de déclaration de position
+  Projet final de déclaration de position:
+    coverpage: PROJET FINAL<br/>de déclaration de position
+    firstpage: PROJET FINAL de déclaration de position
+  Projet de norme internationale:
+    coverpage: PROJET<br/>de norme internationale
+    firstpage: PROJET de norme internationale
+  Projet final de norme internationale:
+    coverpage: PROJET FINAL<br/>de norme internationale
+    firstpage: PROJET FINAL de norme internationale
+  Projet d'actes:
+    coverpage: PROJET<br/>d'actes
+    firstpage: PROJET d'actes
+  Projet final d'actes:
+    coverpage: PROJET FINAL<br/>d'actes
+    firstpage: PROJET FINAL d'actes

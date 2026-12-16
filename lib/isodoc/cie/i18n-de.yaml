@@ -1,0 +1,70 @@
+bibliography: Literaturverzeichnis
+termsdef: Terminologie
+formula: Gleichung
+doctype_dict:
+  technical-note: Technische Notiz
+  technical-report: Technischer Bericht
+  international-standard: Internationale Norm
+  standard: Internationale Norm
+  position-statement: Positionspapier
+  proceedings: Tagungsband
+  conference-proceedings: Tagungsband
+  tutorial: Tutorium
+  supplement: Ergänzung
+  corrigendum: Korrigendum
+stage_dict:
+  "40":
+    technical-note: Entwurf einer technischen Notiz
+    technical-report: Entwurf eines technischen Berichts
+    international-standard: Entwurf einer internationalen Norm
+    standard: Entwurf einer internationalen Norm
+    position-statement: Entwurf eines Positionspapiers
+    proceedings: Entwurf eines Tagungsbands
+    conference-proceedings: Entwurf eines Tagungsbands
+  "50":
+    technical-note: Endgültiger Entwurf einer technischen Notiz
+    technical-report: Endgültiger Entwurf eines technischen Berichts
+    international-standard: Endgültiger Entwurf einer internationalen Norm
+    standard: Endgültiger Entwurf einer internationalen Norm
+    position-statement: Endgültiger Entwurf eines Positionspapiers
+    proceedings: Endgültiger Entwurf eines Tagungsbands
+    conference-proceedings: Endgültiger Entwurf eines Tagungsbands
+  "60":
+    technical-note: Technische Notiz
+    technical-report: Technischer Bericht
+    international-standard: Internationale Norm
+    standard: Internationale Norm
+    position-statement: Positionspapier
+    proceedings: Tagungsband
+    conference-proceedings: Tagungsband
+stage_draft_variants:
+  Entwurf einer technischen Notiz:
+    coverpage: ENTWURF<br/>einer technischen Notiz
+    firstpage: ENTWURF einer technischen Notiz
+  Endgültiger Entwurf einer technischen Notiz:
+    coverpage: ENDGÜLTIGER ENTWURF<br/>einer technischen Notiz
+    firstpage: ENDGÜLTIGER ENTWURF einer technischen Notiz
+  Entwurf eines technischen Berichts:
+    coverpage: ENTWURF<br/>eines technischen Berichts
+    firstpage: ENTWURF eines technischen Berichts
+  Endgültiger Entwurf eines technischen Berichts:
+    coverpage: ENDGÜLTIGER ENTWURF<br/>eines technischen Berichts
+    firstpage: ENDGÜLTIGER ENTWURF eines technischen Berichts
+  Entwurf eines Positionspapiers:
+    coverpage: ENTWURF<br/>eines Positionspapiers
+    firstpage: ENTWURF eines Positionspapiers
+  Endgültiger Entwurf eines Positionspapiers:
+    coverpage: ENDGÜLTIGER ENTWURF<br/>eines Positionspapiers
+    firstpage: ENDGÜLTIGER ENTWURF eines Positionspapiers
+  Entwurf einer internationalen Norm:
+    coverpage: ENTWURF<br/>einer internationalen Norm
+    firstpage: ENTWURF einer internationalen Norm
+  Endgültiger Entwurf einer internationalen Norm:
+    coverpage: ENDGÜLTIGER ENTWURF<br/>einer internationalen Norm
+    firstpage: ENDGÜLTIGER ENTWURF einer internationalen Norm
+  Entwurf eines Tagungsbands:
+    coverpage: ENTWURF<br/>eines Tagungsbands
+    firstpage: ENTWURF eines Tagungsbands
+  Endgültiger Entwurf eines Tagungsbands:
+    coverpage: ENDGÜLTIGER ENTWURF<br/>eines Tagungsbands
+    firstpage: ENDGÜLTIGER ENTWURF eines Tagungsbands

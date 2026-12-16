@@ -1,0 +1,64 @@
+bibliography: References
+termsdef: Terminology
+formula: Equation
+doctype_dict:
+  technical-note: Technical Note
+  technical-report: Technical Report
+  international-standard: International Standard
+  standard: International Standard
+  position-statement: Position Statement
+  proceedings: Proceedings
+  conference-proceedings: Proceedings
+  tutorial: Tutorial
+  supplement: Supplement
+  corrigendum: Corrigendum
+stage_dict:
+  "40":
+    technical-note: Draft Technical Note
+    technical-report: Draft Technical Report
+    international-standard: Draft International Standard
+    standard: Draft International Standard
+    position-statement: Draft Position Statement
+    proceedings: Draft Proceedings
+    conference-proceedings: Draft Proceedings
+  "50":
+    technical-note: Final Draft Technical Note
+    technical-report: Final Draft Technical Report
+    international-standard: Final Draft International Standard
+    standard: Final Draft International Standard
+    position-statement: Final Draft Position Statement
+    proceedings: Final Draft Proceedings
+    conference-proceedings: Final Draft Proceedings
+  "60":
+    technical-note: Technical Note
+    technical-report: Technical Report
+    international-standard: International Standard
+    standard: International Standard
+    position-statement: Position Statement
+    proceedings: Proceedings
+    conference-proceedings: Proceedings
+stage_draft_variants:
+  Draft Technical Note:
+    coverpage: DRAFT<br/>Technical Note
+    firstpage: DRAFT Technical Note
+  Final Draft Technical Note:
+    coverpage: FINAL DRAFT<br/>Technical Note
+    firstpage: FINAL DRAFT Technical Note
+  Draft Technical Report:
+    coverpage: DRAFT<br/>Technical Report
+    firstpage: DRAFT Technical Report
+  Final Draft Technical Report:
+    coverpage: FINAL DRAFT<br/>Technical Report
+    firstpage: FINAL DRAFT Technical Report
+  Draft Position Statement:
+    coverpage: DRAFT<br/>Position Statement
+    firstpage: DRAFT Position Statement
+  Final Draft Position Statement:
+    coverpage: FINAL DRAFT<br/>Position Statement
+    firstpage: FINAL DRAFT Position Statement
+  Draft Proceedings:
+    coverpage: DRAFT<br/>Proceedings
+    firstpage: DRAFT Proceedings
+  Final Draft Proceedings:
+    coverpage: FINAL DRAFT<br/>Proceedings
+    firstpage: FINAL DRAFT Proceedings
