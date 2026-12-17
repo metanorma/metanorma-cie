@@ -47,8 +47,16 @@ module Metanorma
 
       # ── Flavor wiring (Iso::Converter hooks) ────────────────────────────
 
+      # CIE reference lists are author-date lists in source order (the
+      # order CIE publishes them in), not ISO's classes-then-number
+      # ordering.
+      def init_biblio(node)
+        super
+        @sort_biblio = node.attr("sort-biblio") == "true"
+      end
+
       def toc_default
-        { pdf_levels: 1, html_levels: 1 }
+        { word_levels: 3, pdf_levels: 2, html_levels: 2 }
       end
 
       def boilerplate_file(_x_orig)

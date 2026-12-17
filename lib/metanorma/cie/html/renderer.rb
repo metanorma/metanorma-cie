@@ -53,6 +53,22 @@ module Metanorma
                         })
         end
 
+        # CIE prints an unnumbered author-date reference list: no ordinal
+        # and no document identifier prefix.
+        def render_bibitem(item, index, normative: false)
+          return super if normative
+
+          drop = Metanorma::Html::Drops::BiblioEntryDrop.new(
+            id: safe_attr(item, :id),
+            css_class: "biblio-entry",
+            ordinal_html: nil,
+            pubid_html: nil,
+            url: nil,
+            content_html: render_bibitem_content(item),
+          )
+          render_liquid("_biblio_entry.html.liquid", { "entry" => drop })
+        end
+
         def render_boilerplate(boilerplate, **opts)
           if boilerplate.respond_to?(:boilerplate)
             return render_boilerplate_section(boilerplate)

@@ -20,6 +20,11 @@ RSpec.describe Metanorma::Cie::Converter do
     CIE_TEST_NODE.new(attrs)
   end
 
+  it "uses two-level tables of contents like CIE publications" do
+    expect(converter.toc_default)
+      .to eq(word_levels: 3, pdf_levels: 2, html_levels: 2)
+  end
+
   it "builds Technical Note identifiers" do
     expect(identity("doctype" => "technical-note", "docnumber" => "001",
                     "copyright-year" => "2014")).to eq("CIE TN 001:2014")

@@ -30,10 +30,10 @@ bg: '#ffffff'
 bg_light: '#f6f8fa'
 border: '#dde3ea'
 sidebar_bg: '#fbfcfd'
-font_body: '"Carlito", Calibri, Arial, sans-serif'
-font_sans: '"Raleway", "Carlito", Arial, sans-serif'
+font_body: 'Arial, Helvetica, sans-serif'
+font_sans: 'Arial, Helvetica, sans-serif'
 font_mono: '"Source Code Pro", monospace'
-font_url: 'https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=Raleway:wght@600;700&family=Source+Code+Pro:wght@400;500&display=swap'
+font_url: ''
 cover_background: '#ffffff'
 cover_template: cover.html.liquid
 intro_template: intro.html.liquid
