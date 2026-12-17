@@ -398,4 +398,86 @@
 		<xsl:attribute name="line-height">1.15</xsl:attribute>
 	</xsl:attribute-set>
 
+
+	<!-- CIE lists its unnumbered leading Summary section in CONTENTS; the
+	     ISO base hides unnumbered clauses from the contents. -->
+	<xsl:template match="*[mn:title or mn:fmt-title]" mode="contents" name="title_contents" priority="100">
+		<xsl:variable name="level">
+			<xsl:call-template name="getLevel">
+				<xsl:with-param name="depth" select="mn:fmt-title/@depth | mn:title/@depth"/>
+			</xsl:call-template>
+		</xsl:variable>
+		<xsl:variable name="section">
+			<xsl:call-template name="getSection"/>
+		</xsl:variable>
+		<xsl:variable name="type">
+			<xsl:choose>
+				<xsl:when test="self::mn:indexsect">index</xsl:when>
+				<xsl:when test="@type = 'section'"><xsl:value-of select="@type"/></xsl:when>
+				<xsl:otherwise><xsl:value-of select="local-name()"/></xsl:otherwise>
+			</xsl:choose>
+		</xsl:variable>
+		<xsl:variable name="display">
+			<xsl:choose>
+				<xsl:when test="ancestor-or-self::mn:annex and $level &gt;= 2">false</xsl:when>
+				<xsl:when test="ancestor-or-self::mn:introduction and $level &gt;= 2">false</xsl:when>
+				<xsl:when test="$section = '' and $type = 'clause'">
+					<xsl:choose>
+						<xsl:when test="@unnumbered = 'true' and not(preceding-sibling::mn:clause) and $level &lt;= $toc_level">true</xsl:when>
+						<xsl:otherwise>false</xsl:otherwise>
+					</xsl:choose>
+				</xsl:when>
+				<xsl:when test="$level &lt;= $toc_level">true</xsl:when>
+				<xsl:otherwise>false</xsl:otherwise>
+			</xsl:choose>
+		</xsl:variable>
+		<xsl:variable name="skip">
+			<xsl:choose>
+				<xsl:when test="ancestor-or-self::mn:bibitem">true</xsl:when>
+				<xsl:when test="ancestor-or-self::mn:term">true</xsl:when>
+				<xsl:otherwise>false</xsl:otherwise>
+			</xsl:choose>
+		</xsl:variable>
+		<xsl:if test="$skip = 'false'">
+			<xsl:variable name="title">
+				<xsl:call-template name="getName"/>
+			</xsl:variable>
+			<xsl:variable name="variant_title">
+				<xsl:if test="not(self::mn:annex)">
+					<xsl:copy-of select="mn:variant-title[@type = 'toc']/node()"/>
+				</xsl:if>
+			</xsl:variable>
+			<xsl:variable name="root">
+				<xsl:if test="ancestor-or-self::mn:preface">preface</xsl:if>
+				<xsl:if test="ancestor-or-self::mn:annex">annex</xsl:if>
+			</xsl:variable>
+			<mnx:item id="{@id}" level="{$level}" section="{$section}" type="{$type}" root="{$root}" display="{$display}">
+				<xsl:if test="$type = 'index'">
+					<xsl:attribute name="level">1</xsl:attribute>
+				</xsl:if>
+				<mnx:title>
+					<xsl:choose>
+						<xsl:when test="normalize-space($variant_title) != ''">
+							<xsl:apply-templates select="xalan:nodeset($variant_title)" mode="contents_item">
+								<xsl:with-param name="element">
+									<xsl:if test="$level = 1"><xsl:value-of select="$root"/></xsl:if>
+								</xsl:with-param>
+							</xsl:apply-templates>
+						</xsl:when>
+						<xsl:otherwise>
+							<xsl:apply-templates select="xalan:nodeset($title)" mode="contents_item">
+								<xsl:with-param name="element">
+									<xsl:if test="$level = 1"><xsl:value-of select="$root"/></xsl:if>
+								</xsl:with-param>
+							</xsl:apply-templates>
+						</xsl:otherwise>
+					</xsl:choose>
+				</mnx:title>
+				<xsl:if test="$type != 'index'">
+					<xsl:apply-templates mode="contents"/>
+				</xsl:if>
+			</mnx:item>
+		</xsl:if>
+	</xsl:template>
+
 </xsl:stylesheet>
