@@ -423,7 +423,7 @@
 				<xsl:when test="ancestor-or-self::mn:introduction and $level &gt;= 2">false</xsl:when>
 				<xsl:when test="$section = '' and $type = 'clause'">
 					<xsl:choose>
-						<xsl:when test="@unnumbered = 'true' and not(preceding-sibling::mn:clause) and $level &lt;= $toc_level">true</xsl:when>
+						<xsl:when test="@unnumbered = 'true' and normalize-space(mn:fmt-title) = 'Summary' and $level &lt;= $toc_level">true</xsl:when>
 						<xsl:otherwise>false</xsl:otherwise>
 					</xsl:choose>
 				</xsl:when>
