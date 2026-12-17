@@ -480,4 +480,25 @@
 		</xsl:if>
 	</xsl:template>
 
+
+	<!-- Images inside table cells take their explicit AsciiDoc width
+	     through content-width; plain width on fo:external-graphic does
+	     not scale the image content in FOP. -->
+	<xsl:template match="mn:image[ancestor::mn:table]" priority="100">
+		<xsl:variable name="src">
+			<xsl:call-template name="image_src"/>
+		</xsl:variable>
+		<xsl:variable name="width">
+			<xsl:call-template name="setImageWidth"/>
+		</xsl:variable>
+		<fo:inline>
+			<fo:external-graphic src="{$src}" fox:placement="Inline">
+				<xsl:call-template name="addAltText"/>
+				<xsl:if test="$width != ''">
+					<xsl:attribute name="content-width"><xsl:value-of select="$width"/></xsl:attribute>
+				</xsl:if>
+			</fo:external-graphic>
+		</fo:inline>
+	</xsl:template>
+
 </xsl:stylesheet>
