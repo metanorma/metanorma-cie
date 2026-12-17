@@ -7,8 +7,12 @@ module Metanorma
       def term_defs_boilerplate(_div, _source, _term, _preface, _isodoc); end
 
       # CIE's notice is trilingual; use the same boilerplate for every
-      # document language instead of the ISO per-language files.
-      def boilerplate_file(_xmldoc)
+      # document language instead of the ISO per-language files. CIE
+      # Technical Notes print no organisation boilerplate page.
+      def boilerplate_file(xmldoc)
+        doctype = xmldoc&.at("//bibdata/ext/doctype")&.text.to_s.strip
+        return "" if doctype == "technical-note"
+
         File.join(@libdir, "boilerplate.adoc")
       end
     end

@@ -68,7 +68,7 @@
 							</xsl:otherwise>
 						</xsl:choose>
 					</fo:block>
-					<fo:block font-family="Carlito, Calibri, Arial, sans-serif" font-size="11pt" line-height="1.18" color="#666666" margin-top="13pt">
+					<fo:block font-family="Arial, Helvetica, sans-serif" font-size="10pt" line-height="1.18" color="#666666" margin-top="13pt">
 						<fo:block>International Commission on Illumination</fo:block>
 						<fo:block>Commission Internationale de l'Eclairage</fo:block>
 						<fo:block>Internationale Beleuchtungskommission</fo:block>
@@ -77,7 +77,7 @@
 
 				<!-- ISBN and DOI, top right, right-aligned -->
 				<fo:block-container absolute-position="absolute" left="91mm" top="25mm" width="94mm">
-					<fo:block font-family="Carlito, Calibri, Arial, sans-serif" font-size="10.5pt" line-height="1.35" text-align="right">
+					<fo:block font-family="Arial, Helvetica, sans-serif" font-size="10pt" line-height="1.35" text-align="right">
 						<xsl:if test="$isbn != ''">
 							<fo:block>ISBN <xsl:value-of select="$isbn"/></fo:block>
 						</xsl:if>
@@ -89,12 +89,12 @@
 
 				<!-- Document type, large grey two-line label -->
 				<fo:block-container absolute-position="absolute" left="25mm" top="108mm" width="160mm">
-					<fo:block font-family="Raleway, Carlito, Arial, sans-serif" font-weight="bold" line-height="1.03" color="#404040" text-transform="uppercase" letter-spacing="0.2pt">
+					<fo:block font-family="Arial, Helvetica, sans-serif" font-weight="bold" line-height="1.03" color="#404040" text-transform="uppercase" letter-spacing="0.2pt">
 						<xsl:attribute name="font-size">
 							<xsl:choose>
 								<xsl:when test="string-length(normalize-space($doctype_label)) &gt; 18">44pt</xsl:when>
 								<xsl:when test="string-length(normalize-space($doctype_label)) &gt; 14">56pt</xsl:when>
-								<xsl:otherwise>84pt</xsl:otherwise>
+								<xsl:otherwise>72pt</xsl:otherwise>
 							</xsl:choose>
 						</xsl:attribute>
 						<xsl:value-of select="normalize-space($doctype_label)"/>
@@ -103,7 +103,7 @@
 
 				<!-- Title -->
 				<fo:block-container absolute-position="absolute" left="25mm" top="196mm" width="160mm">
-					<fo:block font-family="Carlito, Calibri, Arial, sans-serif" font-size="26pt" font-weight="bold" line-height="1.15" color="#000000">
+					<fo:block font-family="Arial, Helvetica, sans-serif" font-size="24pt" font-weight="bold" line-height="1.15" color="#000000">
 						<xsl:apply-templates select="$contextNode/mn:title[@language = $lang and @type = 'title-intro']"/>
 						<xsl:apply-templates select="$contextNode/mn:title[@language = $lang and @type = 'title-main']"/>
 						<xsl:apply-templates select="$contextNode/mn:title[@language = $lang and @type = 'title-part']"/>
@@ -113,7 +113,7 @@
 
 				<!-- Identifier, at the foot, above a rule across the text column -->
 				<fo:block-container absolute-position="absolute" left="25mm" top="262mm" width="160mm">
-					<fo:block font-family="Carlito, Calibri, Arial, sans-serif" font-size="11pt" color="#000000">
+					<fo:block font-family="Arial, Helvetica, sans-serif" font-size="12pt" font-weight="bold" color="#000000">
 						<xsl:choose>
 							<xsl:when test="$primary_id">
 								<xsl:value-of select="normalize-space($primary_id)"/>
@@ -163,6 +163,233 @@
 			</fo:page-sequence>
 		</xsl:if>
 	</xsl:template>
+
+	<!-- CIE typography runs through the document: Arial 10pt body,
+	     Arial Bold headings, Arial Bold running heads, Arial footer. -->
+	<xsl:attribute-set name="root-style">
+		<xsl:attribute name="font-family">Arial, Helvetica, sans-serif</xsl:attribute>
+		<xsl:attribute name="font-family-generic">Sans</xsl:attribute>
+		<xsl:attribute name="font-size">10pt</xsl:attribute>
+	</xsl:attribute-set>
+
+	<xsl:attribute-set name="xref-style">
+		<xsl:attribute name="color">black</xsl:attribute>
+		<xsl:attribute name="text-decoration">none</xsl:attribute>
+	</xsl:attribute-set>
+
+	<xsl:attribute-set name="p-style">
+		<xsl:attribute name="text-align">justify</xsl:attribute>
+		<xsl:attribute name="margin-bottom">10pt</xsl:attribute>
+		<xsl:attribute name="line-height">1.15</xsl:attribute>
+	</xsl:attribute-set>
+
+	<xsl:attribute-set name="title-style">
+		<xsl:attribute name="font-size">11pt</xsl:attribute>
+		<xsl:attribute name="font-weight">bold</xsl:attribute>
+		<xsl:attribute name="space-after">8pt</xsl:attribute>
+		<xsl:attribute name="keep-with-next">always</xsl:attribute>
+	</xsl:attribute-set>
+
+	<xsl:template name="refine_title-style">
+		<xsl:param name="element-name"/>
+		<xsl:variable name="level">
+			<xsl:call-template name="getLevel"/>
+		</xsl:variable>
+		<xsl:choose>
+			<xsl:when test="$level = 1">
+				<xsl:attribute name="font-size">11pt</xsl:attribute>
+				<xsl:attribute name="space-before">10pt</xsl:attribute>
+				<xsl:attribute name="space-after">8pt</xsl:attribute>
+			</xsl:when>
+			<xsl:otherwise>
+				<xsl:attribute name="font-size">10pt</xsl:attribute>
+				<xsl:attribute name="space-before">8pt</xsl:attribute>
+				<xsl:attribute name="space-after">4pt</xsl:attribute>
+			</xsl:otherwise>
+		</xsl:choose>
+		<xsl:if test="parent::mn:references[not(@normative='true')]">
+			<xsl:variable name="bibliography_title_styles">
+				<styles xsl:use-attribute-sets="bibliography-title-style"><xsl:call-template name="refine_bibliography-title-style"/></styles>
+			</xsl:variable>
+			<xsl:copy-of select="xalan:nodeset($bibliography_title_styles)/styles/@*"/>
+		</xsl:if>
+		<xsl:attribute name="role">H<xsl:value-of select="$level"/></xsl:attribute>
+	</xsl:template>
+
+	<!-- CIE page margins: 24.5mm on both sides, matching the 161mm
+	     column of the source publications. -->
+	<xsl:variable name="marginLeftRight1">24.5</xsl:variable>
+	<xsl:variable name="marginLeftRight2">24.5</xsl:variable>
+	<xsl:variable name="marginTop">24.5</xsl:variable>
+	<xsl:variable name="marginBottom">16</xsl:variable>
+
+	<!-- Running heads: the CIE identifier, Arial Bold 10pt, without the
+	     ISO trailing colon that the ISO ISOnumber suffix adds. -->
+	<xsl:template name="insertHeaderEvenISO">
+		<xsl:param name="num"/>
+		<xsl:param name="is_header">true</xsl:param>
+		<xsl:param name="border_around_page">false</xsl:param>
+		<xsl:param name="header_region_name">header-even</xsl:param>
+		<xsl:variable name="contextNode" select="xalan:evaluate($bibdataContextNode)"/>
+		<xsl:variable name="cie_id" select="normalize-space($contextNode/mn:docidentifier[@primary = 'true'])"/>
+		<fo:static-content flow-name="{$header_region_name}" role="artifact">
+			<fo:block-container height="24mm" display-align="before" role="SKIP">
+				<fo:block font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" padding-top="12.5mm" line-height="1.1" text-align="left">
+					<xsl:if test="$is_header = 'true'"><xsl:value-of select="$cie_id"/></xsl:if>
+				</fo:block>
+			</fo:block-container>
+		</fo:static-content>
+	</xsl:template>
+
+	<xsl:template name="insertHeaderOddISO">
+		<xsl:param name="num"/>
+		<xsl:param name="is_header">true</xsl:param>
+		<xsl:param name="border_around_page">false</xsl:param>
+		<xsl:variable name="contextNode" select="xalan:evaluate($bibdataContextNode)"/>
+		<xsl:variable name="cie_id" select="normalize-space($contextNode/mn:docidentifier[@primary = 'true'])"/>
+		<fo:static-content flow-name="header-odd" role="artifact">
+			<fo:block-container height="24mm" display-align="before" role="SKIP">
+				<fo:block font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" padding-top="12.5mm" line-height="1.1" text-align="right">
+					<xsl:if test="$is_header = 'true'"><xsl:value-of select="$cie_id"/></xsl:if>
+				</fo:block>
+			</fo:block-container>
+		</fo:static-content>
+	</xsl:template>
+
+	<xsl:template name="insertHeaderFirstISO">
+		<xsl:param name="num"/>
+		<xsl:variable name="contextNode" select="xalan:evaluate($bibdataContextNode)"/>
+		<xsl:variable name="cie_id" select="normalize-space($contextNode/mn:docidentifier[@primary = 'true'])"/>
+		<fo:static-content flow-name="header-first" role="artifact">
+			<fo:block-container height="24mm" display-align="before" role="SKIP">
+				<fo:block font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" padding-top="12.5mm" line-height="1.1" text-align="right">
+					<xsl:value-of select="$cie_id"/>
+				</fo:block>
+			</fo:block-container>
+		</fo:static-content>
+	</xsl:template>
+
+	<!-- Footers: page number on the outer edge, copyright on the inner. -->
+	<xsl:template name="insertFooterEvenISO">
+		<xsl:param name="num"/>
+		<xsl:param name="font-weight" select="'bold'"/>
+		<xsl:param name="insert_footer_last">true</xsl:param>
+		<fo:static-content flow-name="footer-even" role="artifact">
+			<fo:table table-layout="fixed" width="100%">
+				<fo:table-column column-width="50%"/>
+				<fo:table-column column-width="50%"/>
+				<fo:table-body>
+					<fo:table-row>
+						<fo:table-cell>
+							<fo:block font-family="Arial, Helvetica, sans-serif" font-size="10pt" text-align="left"><fo:page-number/></fo:block>
+						</fo:table-cell>
+						<fo:table-cell>
+							<fo:block font-family="Arial, Helvetica, sans-serif" font-size="10pt" text-align="right">© CIE, All rights reserved.</fo:block>
+						</fo:table-cell>
+					</fo:table-row>
+				</fo:table-body>
+			</fo:table>
+		</fo:static-content>
+	</xsl:template>
+
+	<xsl:template name="insertFooterOddISO">
+		<xsl:param name="num"/>
+		<xsl:param name="font-weight" select="'bold'"/>
+		<fo:static-content flow-name="footer-odd" role="artifact">
+			<fo:table table-layout="fixed" width="100%">
+				<fo:table-column column-width="50%"/>
+				<fo:table-column column-width="50%"/>
+				<fo:table-body>
+					<fo:table-row>
+						<fo:table-cell>
+							<fo:block font-family="Arial, Helvetica, sans-serif" font-size="10pt" text-align="left">© CIE, All rights reserved.</fo:block>
+						</fo:table-cell>
+						<fo:table-cell>
+							<fo:block font-family="Arial, Helvetica, sans-serif" font-size="10pt" text-align="right"><fo:page-number/></fo:block>
+						</fo:table-cell>
+					</fo:table-row>
+				</fo:table-body>
+			</fo:table>
+		</fo:static-content>
+	</xsl:template>
+
+	<!-- CIE Technical Notes carry no ISO "Price based on ..." back page. -->
+	<xsl:template name="back-page">
+		<xsl:param name="num"/>
+	</xsl:template>
+
+	<!-- The CIE Foreword has no printed heading and is not listed in the
+	     contents. -->
+	<xsl:template match="mn:foreword/mn:fmt-title" priority="100"/>
+	<xsl:template match="mn:foreword" mode="contents" priority="100"/>
+
+	<!-- Contents: Arial Bold 10pt centred heading, regular-weight entries,
+	     no "Page" column header. -->
+	<xsl:attribute-set name="toc-title-style">
+		<xsl:attribute name="text-align">center</xsl:attribute>
+		<xsl:attribute name="font-size">10pt</xsl:attribute>
+		<xsl:attribute name="font-weight">bold</xsl:attribute>
+		<xsl:attribute name="margin-top">0pt</xsl:attribute>
+		<xsl:attribute name="margin-bottom">12pt</xsl:attribute>
+		<xsl:attribute name="role">SKIP</xsl:attribute>
+	</xsl:attribute-set>
+
+	<xsl:template match="mn:preface//mn:clause[@type = 'toc']/mn:fmt-title" priority="100">
+		<fo:block xsl:use-attribute-sets="toc-title-style">
+			<fo:inline role="H1" text-transform="uppercase"><xsl:apply-templates/></fo:inline>
+		</fo:block>
+	</xsl:template>
+
+	<xsl:attribute-set name="toc-style">
+		<xsl:attribute name="font-weight">normal</xsl:attribute>
+		<xsl:attribute name="role">SKIP</xsl:attribute>
+	</xsl:attribute-set>
+
+	<!-- Bibliography: CIE prints an unnumbered author-date reference list,
+	     plain paragraphs in source order, under a left-aligned
+	     "References" heading. -->
+	<xsl:attribute-set name="bibliography-title-style">
+		<xsl:attribute name="font-size">10pt</xsl:attribute>
+		<xsl:attribute name="font-weight">bold</xsl:attribute>
+		<xsl:attribute name="text-align">left</xsl:attribute>
+		<xsl:attribute name="space-before">12pt</xsl:attribute>
+		<xsl:attribute name="space-after">6pt</xsl:attribute>
+		<xsl:attribute name="margin-top">0pt</xsl:attribute>
+		<xsl:attribute name="margin-bottom">6pt</xsl:attribute>
+		<xsl:attribute name="keep-with-next">always</xsl:attribute>
+		<xsl:attribute name="role">H1</xsl:attribute>
+	</xsl:attribute-set>
+
+	<xsl:template name="refine_bibliography-title-style"/>
+
+	<xsl:template match="mn:references[not(@normative='true')]" priority="100">
+		<xsl:call-template name="setNamedDestination"/>
+		<fo:block id="{@id}"/>
+		<xsl:apply-templates select="mn:fmt-title[@columns = 1]"/>
+		<fo:block xsl:use-attribute-sets="references-non-normative-style">
+			<xsl:call-template name="refine_references-non-normative-style"/>
+			<xsl:copy-of select="@role"/>
+			<xsl:apply-templates select="node()[not(self::mn:fmt-title and @columns = 1)]"/>
+		</fo:block>
+	</xsl:template>
+
+	<xsl:template match="mn:references[not(@normative='true')]/mn:bibitem" priority="100">
+		<xsl:call-template name="setNamedDestination"/>
+		<fo:block id="{@id}" line-height="1.15" margin-bottom="10pt">
+			<xsl:apply-templates select="mn:formattedref"/>
+		</fo:block>
+	</xsl:template>
+
+	<!-- CIE page numbers in the preface are upper-case roman numerals. -->
+	<xsl:attribute-set name="page-sequence-preface">
+		<xsl:attribute name="format">I</xsl:attribute>
+	</xsl:attribute-set>
+
+	<xsl:attribute-set name="references-non-normative-style">
+		<xsl:attribute name="space-before">0pt</xsl:attribute>
+	</xsl:attribute-set>
+
+	<xsl:template name="refine_references-non-normative-style"/>
 
 	<!-- Denser boilerplate type, as CIE prints its organisation page. -->
 	<xsl:attribute-set name="copyright-statement-style">

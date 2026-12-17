@@ -3,7 +3,7 @@
    after the base ISO stylesheet. */
 
 .cie-cover {
-  font-family: Carlito, Calibri, Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   display: flex;
   flex-direction: column;
   min-height: 235mm;
@@ -47,9 +47,9 @@
 
 .cie-cover-type {
   margin-top: 34mm;
-  font-family: Raleway, Carlito, Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-weight: 700;
-  font-size: clamp(26pt, 6.2vw, 84pt);
+  font-size: clamp(26pt, 6.2vw, 72pt);
   line-height: 1.02;
   color: #404040;
   text-transform: uppercase;

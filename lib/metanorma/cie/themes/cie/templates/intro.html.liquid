@@ -1,3 +1,3 @@
-<section class="theme-intro" aria-label="Publication notices">
-  {{ boilerplate_html }}{{ cover_notes_html }}
-</section>
+{% assign intro_content = boilerplate_html | append: cover_notes_html | strip %}{% if intro_content != "" %}<section class="theme-intro" aria-label="Publication notices">
+  {{ intro_content }}
+</section>{% endif %}
