@@ -31,6 +31,7 @@ Gem::Specification.new do |spec|
   end
   spec.required_ruby_version = Gem::Requirement.new(">= 3.3.0")
 
+  spec.add_dependency "metanorma", "~> 3.5.54"
   spec.add_dependency "metanorma-iso", ">= 3.4.2"
   spec.add_dependency "pubid", "~> 2.0.3"
 
