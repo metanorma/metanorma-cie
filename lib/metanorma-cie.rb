@@ -10,6 +10,7 @@ end
 Metanorma::Cie::Document
 Metanorma::Cie::Converter
 Metanorma::Cie::Html
+Metanorma::Cie::TableCellImage
 
 if defined? Metanorma::Registry
   Metanorma::Registry.instance.register(Metanorma::Cie::Processor)

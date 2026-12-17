@@ -7,5 +7,6 @@ module Metanorma
     autoload :Validate, "metanorma/cie/validate"
     autoload :Document, "metanorma/cie/document"
     autoload :Html, "metanorma/cie/html"
+    autoload :TableCellImage, "metanorma/cie/table_cell_image"
   end
 end
