@@ -501,4 +501,13 @@
 		</fo:inline>
 	</xsl:template>
 
+
+	<!-- CIE annex headings print "Annex A" and the title without the
+	     ISO "(informative)" obligation tag. -->
+	<xsl:template match="mn:span[@class = 'fmt-obligation'] | mn:span[@class = 'obligation']" mode="update_xml_step1" priority="100"/>
+	<xsl:template match="mn:span[@class = 'fmt-obligation'] | mn:span[@class = 'obligation']" priority="100"/>
+	<xsl:template match="mn:span[@class = 'fmt-obligation']/text() | mn:span[@class = 'obligation']/text()" priority="100"/>
+	<xsl:template match="mn:span[@class = 'fmt-obligation'] | mn:span[@class = 'obligation']" mode="contents_item" priority="100"/>
+	<xsl:template match="mn:span[@class = 'fmt-obligation']/text() | mn:span[@class = 'obligation']/text()" mode="contents_item" priority="100"/>
+
 </xsl:stylesheet>
