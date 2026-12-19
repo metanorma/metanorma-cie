@@ -1,5 +1,4 @@
 require "isodoc"
-require "isodoc/iso/html_convert"
 require "metanorma-iso"
 
 module IsoDoc
@@ -10,7 +9,7 @@ module IsoDoc
       end
 
       def xref_init(lang, script, _klass, i18n, options)
-        html = IsoDoc::Iso::HtmlConvert.new(language: lang, script: script)
+        html = IsoDoc::Iso::WordConvert.new(language: lang, script: script)
         @xrefs = Xref.new(lang, script, html, i18n, options)
       end
 
