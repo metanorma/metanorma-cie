@@ -9,8 +9,9 @@ RSpec.describe "the CIE LADL label style profile" do
 
   it "loads through Kaleidl.load_profile" do
     profile = Kaleidl.load_profile(path)
-    expect(profile.style.name).to eq("CIE Label Style")
-    expect(Array(profile.style.labellers)).not_to be_empty
+    style = profile["instances"].find { |i| i["type"] == "LabelStyle" }
+    expect(style["properties"]["name"]).to eq("CIE Label Style")
+    expect(Array(style["properties"]["labellers"])).not_to be_empty
   end
 
   it "labels a document tree" do
@@ -29,9 +30,10 @@ RSpec.describe "the CIE LADL label style profile" do
         ),
       ]
     )
-    result = Kaleidl::Runtime::Engine.new(Kaleidl.load_profile(path))
-      .label(tree)
+    result = Kaleidl::Engine.new(Kaleidl.load_profile(path)).label(tree)
     expect(result.labels_by_element_id["c1"]).to be_a(Kaleidl::Label)
-    expect(result.labels_by_element_id["a1"].value).to be_a(String)
+    expect(result.labels_by_element_id["c1"].value).to eq("Clause 1")
+    expect(result.labels_by_element_id["c1s1"].value).to eq("1.1")
+    expect(result.labels_by_element_id["a1"].value).to eq("Annex A")
   end
 end
