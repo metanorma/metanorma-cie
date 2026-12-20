@@ -3,6 +3,12 @@ require "isodoc/iso/xref"
 module IsoDoc
   module Cie
     class Xref < IsoDoc::Iso::Xref
+      # CIE prints annex headings as "Annex A" and the title, without the
+      # ISO "(informative)" / "(normative)" obligation tag.
+      def annex_name_lbl(clause, num)
+        super.sub(%r{<span class=['"]fmt-obligation['"]>[^<]*</span>}, "")
+      end
+
       # ISO numbers every sourcecode block as a figure. CIE uses code
       # listings as unnumbered code snippets (MATLAB, etc.), so exclude
       # them from the figure sequence.
