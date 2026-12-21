@@ -380,9 +380,17 @@
 		</fo:block>
 	</xsl:template>
 
-	<!-- CIE page numbers in the preface are upper-case roman numerals. -->
+	<!-- CIE prints preface page numbers in lower-case roman numerals; older
+	     publications such as TN 001:2014 use upper-case numerals. A document
+	     can opt in with :presentation-metadata-cie-preface-roman-case: upper. -->
+	<xsl:variable name="cie_preface_roman_case" select="normalize-space(/mn:metanorma/mn:metanorma-extension/mn:presentation-metadata/mn:cie-preface-roman-case)"/>
 	<xsl:attribute-set name="page-sequence-preface">
-		<xsl:attribute name="format">I</xsl:attribute>
+		<xsl:attribute name="format">
+			<xsl:choose>
+				<xsl:when test="$cie_preface_roman_case = 'upper'">I</xsl:when>
+				<xsl:otherwise>i</xsl:otherwise>
+			</xsl:choose>
+		</xsl:attribute>
 	</xsl:attribute-set>
 
 	<xsl:attribute-set name="references-non-normative-style">
