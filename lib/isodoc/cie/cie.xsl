@@ -408,6 +408,13 @@
 		<xsl:attribute name="margin-bottom">12pt</xsl:attribute>
 	</xsl:attribute-set>
 
+	<!-- CIE sets the footnote label a space away from the footnote
+	     text, rather than the ISO 3mm padding. -->
+	<xsl:attribute-set name="fn-body-num-style">
+		<xsl:attribute name="keep-with-next.within-line">always</xsl:attribute>
+		<xsl:attribute name="padding-right">0.8mm</xsl:attribute>
+	</xsl:attribute-set>
+
 
 	<!-- CIE lists its unnumbered leading Summary section in CONTENTS; the
 	     ISO base hides unnumbered clauses from the contents. -->
