@@ -60,3 +60,17 @@ RSpec.describe IsoDoc::Cie::I18n do
       .to eq("Technische Notiz")
   end
 end
+
+RSpec.describe "CIE HTML i18n overlay" do
+  it "resolves the CIE dictionary file for each supported language" do
+    %w(en fr de).each do |lang|
+      path = Metanorma::Cie.i18nyaml_path(lang)
+      expect(File.file?(path)).to be(true)
+      expect(path).to end_with("i18n-#{lang}.yaml")
+    end
+  end
+
+  it "falls back to English for an unsupported language" do
+    expect(Metanorma::Cie.i18nyaml_path("es")).to end_with("i18n-en.yaml")
+  end
+end

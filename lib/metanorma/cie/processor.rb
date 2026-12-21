@@ -41,10 +41,12 @@ module Metanorma
         options_preprocess(options)
         case format
         when :html
+          lang = options[:language] || "en"
           Metanorma::Core::Isodoc.create(
             :cie, presxml: false, html_engine: :document,
-                  lang: options[:language] || "en",
-                  script: options[:script] || "Latn"
+                  lang: lang,
+                  script: options[:script] || "Latn",
+                  i18nyaml: Metanorma::Cie.i18nyaml_path(lang)
           ).convert(inname, xml, nil, outname)
         when :pdf
           IsoDoc::Cie::PdfConvert.new(options)

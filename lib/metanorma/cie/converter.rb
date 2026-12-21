@@ -64,11 +64,13 @@ module Metanorma
       end
 
       def html_converter(node)
+        lang = node&.attr("language") || "en"
         Metanorma::Core::Isodoc.create(
           :cie, presxml: false, html_engine: :document,
-                lang: node&.attr("language") || "en",
+                lang: lang,
                 script: (node && html_extract_attributes(node)[:script]) ||
-                  "Latn"
+                  "Latn",
+                i18nyaml: Metanorma::Cie.i18nyaml_path(lang)
         )
       end
 
