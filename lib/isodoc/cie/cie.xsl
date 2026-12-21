@@ -398,6 +398,16 @@
 		<xsl:attribute name="line-height">1.15</xsl:attribute>
 	</xsl:attribute-set>
 
+	<!-- CIE prints document footnotes in 8pt Arial. -->
+	<xsl:attribute-set name="fn-body-style">
+		<xsl:attribute name="font-weight">normal</xsl:attribute>
+		<xsl:attribute name="font-style">normal</xsl:attribute>
+		<xsl:attribute name="text-indent">0</xsl:attribute>
+		<xsl:attribute name="start-indent">0</xsl:attribute>
+		<xsl:attribute name="font-size">8pt</xsl:attribute>
+		<xsl:attribute name="margin-bottom">12pt</xsl:attribute>
+	</xsl:attribute-set>
+
 
 	<!-- CIE lists its unnumbered leading Summary section in CONTENTS; the
 	     ISO base hides unnumbered clauses from the contents. -->

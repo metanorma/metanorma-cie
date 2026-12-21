@@ -20,6 +20,12 @@ module IsoDoc
         CLAUSE
       end
 
+      # CIE prints footnote references as superscript numerals, without
+      # the ISO ")" delimiter.
+      def fn_ref_label(fnote)
+        "<sup>#{fn_label(fnote)}</sup>"
+      end
+
       # CIE documents do not repeat the title on the first body page.
       def middle_title(_docxml); end
 
