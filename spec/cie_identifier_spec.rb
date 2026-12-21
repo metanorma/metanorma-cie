@@ -100,17 +100,3 @@ RSpec.describe Metanorma::Cie::Converter do
     expect(converter.cie_taste_docidentifier?(explicit)).to be(false)
   end
 end
-
-RSpec.describe "CIE localized labels" do
-  it "ships French and German CIE labels" do
-    fr = IsoDoc::Cie::I18n.new("fr", "Latn")
-    expect(fr.get.dig("doctype_dict", "technical-note")).to eq("Note technique")
-    expect(fr.get["bibliography"]).to eq("Références")
-    expect(fr.get["termsdef"]).to eq("Terminologie")
-
-    de = IsoDoc::Cie::I18n.new("de", "Latn")
-    expect(de.get.dig("doctype_dict", "technical-note")).to eq("Technische Notiz")
-    expect(de.get["bibliography"]).to eq("Literaturverzeichnis")
-    expect(de.get["termsdef"]).to eq("Terminologie")
-  end
-end

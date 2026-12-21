@@ -77,6 +77,13 @@ module Metanorma
           super
         end
 
+        # Collapse runs of whitespace in TOC entries: removing the ISO
+        # obligation span from an annex label can leave adjacent spaces.
+        def register_toc_entry(id:, level:, text:)
+          super(id: id, level: level,
+                text: text.to_s.gsub(/\s+/, " ").strip)
+        end
+
         CIE_DOCTYPE_LABELS = {
           "technical-note" => "Technical Note",
           "technical-report" => "Technical Report",
