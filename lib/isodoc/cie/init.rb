@@ -9,8 +9,8 @@ module IsoDoc
       end
 
       def xref_init(lang, script, _klass, i18n, options)
-        html = IsoDoc::Iso::WordConvert.new(language: lang, script: script)
-        @xrefs = Xref.new(lang, script, html, i18n, options)
+        host = XrefHost.new(language: lang, script: script)
+        @xrefs = Xref.new(lang, script, host, i18n, options)
       end
 
       def i18n_init(lang, script, locale, i18nyaml = nil)

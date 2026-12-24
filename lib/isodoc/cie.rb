@@ -8,5 +8,6 @@ module IsoDoc
     autoload :PresentationXMLConvert, "isodoc/cie/presentation_xml_convert"
     autoload :PdfConvert, "isodoc/cie/pdf_convert"
     autoload :Xref, "isodoc/cie/xref"
+    autoload :XrefHost, "isodoc/cie/xref_host"
   end
 end
