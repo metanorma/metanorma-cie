@@ -103,21 +103,6 @@ module Metanorma
           )
         end
 
-        # The ISO renderer fixes the display title to English; CIE
-        # documents may be French or German, so prefer the current
-        # document language and fall back to English.
-        def extract_display_title(bibdata)
-          titles = safe_attr(bibdata, :titles)
-          if titles.is_a?(Metanorma::Iso::Document::Metadata::TitleCollection)
-            [language, "en"].each do |lang|
-              title = bibdata.title_for(lang)
-              text = title&.to_s
-              return text unless text.nil? || text.empty?
-            end
-          end
-          super
-        end
-
         private
 
         def cie_doctype_display(bibdata)
@@ -129,31 +114,30 @@ module Metanorma
           end
         end
 
+        # The Relaton bibdata carries the doctype code first, then its
+        # localized display names; the code is the one the cover labels.
         def cie_doctype_value(bibdata)
-          elements = Array(safe_attr(safe_attr(bibdata, :ext),
-                                     :doctype_element))
+          elements = Array(safe_attr(safe_attr(bibdata, :ext), :doctype))
           chosen = elements.find do |d|
-            safe_attr(d, :language).to_s == language.to_s
-          end || elements.find do |d|
-            safe_attr(d, :language).to_s.empty?
+            CIE_DOCTYPE_LABELS.key?(safe_attr(d, :content).to_s)
           end || elements.first
-          safe_attr(chosen, :value)
+          safe_attr(chosen, :content)
         end
 
         def cie_isbn(bibdata)
-          ids = Array(safe_attr(bibdata, :doc_identifier))
+          ids = Array(safe_attr(bibdata, :docidentifier))
           id = ids.find { |i| safe_attr(i, :type).to_s.upcase == "ISBN" }
-          safe_attr(id, :value)
+          safe_attr(id, :content)
         end
 
         def cie_doi(bibdata)
-          uris = Array(safe_attr(bibdata, :uri))
+          uris = Array(safe_attr(bibdata, :source))
           uri = uris.find do |u|
             safe_attr(u, :type).to_s.downcase == "doi"
           end
           return nil unless uri
 
-          safe_attr(uri, :content) || safe_attr(uri, :value) || uri.to_s
+          safe_attr(uri, :content)
         end
       end
     end

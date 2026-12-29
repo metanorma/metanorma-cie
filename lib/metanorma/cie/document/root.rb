@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "relaton/cie"
+
 module Metanorma
   module Cie
     module Document
@@ -10,8 +12,7 @@ module Metanorma
           :cie_document
         end
 
-        attribute :bibdata,
-                  Metanorma::Iso::Document::Metadata::IsoBibliographicItem
+        attribute :bibdata, ::Relaton::Cie::Bibdata
         attribute :preface, Metanorma::Iso::Document::Sections::IsoPreface
         attribute :sections, Metanorma::Iso::Document::Sections::IsoSections
         attribute :annex,
