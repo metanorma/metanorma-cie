@@ -7,6 +7,7 @@ module Metanorma
   module Cie
     module Document
       autoload :Root, "metanorma/cie/document/root"
+      autoload :Builder, "metanorma/cie/document/builder"
     end
 
     module Registers
