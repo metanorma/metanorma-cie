@@ -1,11 +1,7 @@
-require "asciidoctor" unless defined? Asciidoctor::Converter
 require "pubid/cie"
 require "metanorma/iso"
 require "metanorma/cie"
-
-module IsoDoc
-  autoload :Cie, "isodoc/cie"
-end
+require "metanorma/cie/presentation"
 
 Metanorma::Cie::Document
 Metanorma::Cie::Converter

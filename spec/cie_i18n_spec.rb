@@ -2,7 +2,7 @@
 
 require "metanorma-cie"
 
-RSpec.describe IsoDoc::Cie::I18n do
+RSpec.describe Metanorma::Cie::I18n do
   def labels(lang)
     described_class.new(lang, "Latn").get
   end

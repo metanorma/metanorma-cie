@@ -6,7 +6,7 @@ module Metanorma
       def initialize # rubocop:disable Lint/MissingSuper
         @short = :cie
         @input_format = :asciidoc
-        @asciidoctor_backend = :cie
+        @converter_backend = :cie
       end
 
       def output_formats
@@ -49,10 +49,10 @@ module Metanorma
                   i18nyaml: Metanorma::Cie.i18nyaml_path(lang)
           ).convert(inname, xml, nil, outname)
         when :pdf
-          IsoDoc::Cie::PdfConvert.new(options)
+          Metanorma::Cie::PdfConvert.new(options)
             .convert(inname, xml, nil, outname)
         when :presentation
-          IsoDoc::Cie::PresentationXMLConvert.new(options)
+          Metanorma::Cie::Presentation::XMLConvert.new(options)
             .convert(inname, xml, nil, outname)
         else
           super

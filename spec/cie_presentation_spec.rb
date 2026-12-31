@@ -3,7 +3,7 @@
 require "metanorma-cie"
 require "nokogiri"
 
-RSpec.describe IsoDoc::Cie::PresentationXMLConvert do
+RSpec.describe Metanorma::Cie::Presentation::XMLConvert do
   subject(:converter) { described_class.new({}) }
 
   def footnote(attrs)
@@ -29,7 +29,7 @@ RSpec.describe IsoDoc::Cie::PresentationXMLConvert do
   end
 end
 
-RSpec.describe IsoDoc::Cie::Xref do
+RSpec.describe Metanorma::Cie::Presentation::Xref do
   subject(:xref) do
     klass = Class.new do
       class << self
@@ -37,7 +37,7 @@ RSpec.describe IsoDoc::Cie::Xref do
       end
     end
     described_class.new("en", "Latn", klass,
-                        IsoDoc::Cie::I18n.new("en", "Latn"), {})
+                        Metanorma::Cie::I18n.new("en", "Latn"), {})
   end
 
   def annex(obligation = nil)

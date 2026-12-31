@@ -1,8 +1,9 @@
-require "isodoc/iso/xref"
+require "metanorma/iso/presentation/xref"
 
-module IsoDoc
+module Metanorma
   module Cie
-    class Xref < IsoDoc::Iso::Xref
+    module Presentation
+    class Xref < Metanorma::Iso::Presentation::Xref
       # CIE prints annex headings as "Annex A" and the title, without the
       # ISO "(informative)" / "(normative)" obligation tag.
       def annex_name_lbl(clause, num)
@@ -19,7 +20,7 @@ module IsoDoc
       def sequential_figure_names(clause, container: false)
         j = 0
         clause.xpath(ns(self.class::FIGURE_NO_CLASS)).noblank
-          .each_with_object(IsoDoc::XrefGen::Counter.new) do |t, c|
+          .each_with_object(Metanorma::Presentation::XrefGen::Counter.new) do |t, c|
             j = subfigure_increment(j, c, t)
             sublabel = subfigure_label(j)
             figure_anchor(t, sublabel, c.print, "figure", container: container)
@@ -28,7 +29,7 @@ module IsoDoc
       end
 
       def hierarchical_figure_names(clause, num)
-        c = IsoDoc::XrefGen::Counter.new
+        c = Metanorma::Presentation::XrefGen::Counter.new
         j = 0
         clause.xpath(ns(self.class::FIGURE_NO_CLASS)).noblank.each do |t|
           j = subfigure_increment(j, c, t)
@@ -65,4 +66,5 @@ module IsoDoc
       end
     end
   end
+end
 end
