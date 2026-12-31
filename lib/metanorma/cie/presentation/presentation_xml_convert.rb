@@ -1,9 +1,14 @@
-require "isodoc"
-require "isodoc/iso/presentation_xml_convert"
+require "metanorma/presentation"
+require "metanorma/iso/presentation/presentation_xml_convert"
 
-module IsoDoc
+module Metanorma
   module Cie
-    class PresentationXMLConvert < IsoDoc::Iso::PresentationXMLConvert
+    module Presentation
+    class XMLConvert < Metanorma::Iso::Presentation::XMLConvert
+
+      def presentation_xml_converter
+        self.class.new(language: @lang, script: @script)
+      end
       # CIE code listings (used for MATLAB scripts and similar) are not
       # numbered figures; the ISO base labels every sourcecode block as a
       # Figure.
@@ -32,4 +37,5 @@ module IsoDoc
       include Init
     end
   end
+end
 end

@@ -1,8 +1,9 @@
-require "isodoc"
+require "metanorma/presentation"
 require "metanorma-iso"
 
-module IsoDoc
+module Metanorma
   module Cie
+    module Presentation
     module Init
       def metadata_init(lang, script, locale, i18n)
         @meta = Metadata.new(lang, script, locale, i18n)
@@ -38,4 +39,5 @@ module IsoDoc
       end
     end
   end
+end
 end

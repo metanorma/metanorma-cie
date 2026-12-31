@@ -1,10 +1,10 @@
 require "metanorma/iso/i18n"
 
-module IsoDoc
+module Metanorma
   module Cie
     class I18n < Metanorma::Iso::I18n
       def load_file(fname)
-        f = File.join(File.dirname(__FILE__), fname)
+        f = File.join(__dir__, "i18n", fname)
         File.exist?(f) ? YAML.load_file(f) : {}
       end
 

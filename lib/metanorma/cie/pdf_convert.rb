@@ -1,13 +1,17 @@
 require "isodoc"
-require "isodoc/iso/pdf_convert"
+require "metanorma/iso/pdf_convert"
 
-module IsoDoc
+module Metanorma
   module Cie
     class PdfConvert < IsoDoc::XslfoPdfConvert
+      def presentation_xml_converter
+        Presentation::XMLConvert.new(language: @lang, script: @script)
+      end
+
       def initialize(options)
-        @libdir = File.dirname(__FILE__)
+        @libdir = File.expand_path("../../isodoc/cie", __dir__)
         super(options.merge(
-          pdfstylesheet_override: File.expand_path("cie.xsl", __dir__)
+          pdfstylesheet_override: File.expand_path("../../isodoc/cie/cie.xsl", __dir__)
         ))
       end
 
@@ -19,9 +23,9 @@ module IsoDoc
 
       def iso_isodoc_dir
         feature = $LOADED_FEATURES.find do |f|
-          f.end_with?("/isodoc/iso/pdf_convert.rb")
+          f.end_with?("/metanorma/iso/pdf_convert.rb")
         end
-        return File.dirname(feature) if feature
+        return File.expand_path("../../isodoc/iso", File.dirname(feature)) if feature
 
         spec = Gem.loaded_specs["metanorma-iso"]
         spec ? File.join(spec.full_gem_path, "lib", "isodoc", "iso") : nil
