@@ -1,9 +1,9 @@
-require "isodoc"
+require "metanorma/output"
 require "metanorma/iso/pdf_convert"
 
 module Metanorma
   module Cie
-    class PdfConvert < IsoDoc::XslfoPdfConvert
+    class PdfConvert < ::Metanorma::Output::XslfoConvert
       def presentation_xml_converter
         Presentation::XMLConvert.new(language: @lang, script: @script)
       end
