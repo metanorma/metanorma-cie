@@ -238,9 +238,14 @@ module Metanorma
           end
 
           def logo_model
-            B::Logo.new(
-              image: B::Image.new(src: logo_path, mimetype: "image/svg+xml"),
+            path = logo_path
+            image = ::Metanorma::Document::Relaton::LogoImage.new(
+              src: path,
+              mimetype: "image/svg+xml",
+              inline_svg: ::Metanorma::Document::Builder::SvgImages
+                .inline_content(path, attr("docdir") || Dir.pwd),
             )
+            B::Logo.new(image: image)
           end
 
           def logo_path
