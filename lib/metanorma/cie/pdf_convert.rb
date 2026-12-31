@@ -9,26 +9,26 @@ module Metanorma
       end
 
       def initialize(options)
-        @libdir = File.expand_path("../../isodoc/cie", __dir__)
+        @libdir = File.expand_path("xsl", __dir__)
         super(options.merge(
-          pdfstylesheet_override: File.expand_path("../../isodoc/cie/cie.xsl", __dir__)
+          pdfstylesheet_override: File.expand_path("xsl/cie.xsl", __dir__)
         ))
       end
 
       def pdf_stylesheet(_docxml)
-        File.join(iso_isodoc_dir, "iso.international-standard.xsl")
+        File.join(iso_xsl_dir, "iso.international-standard.xsl")
       end
 
       private
 
-      def iso_isodoc_dir
+      def iso_xsl_dir
         feature = $LOADED_FEATURES.find do |f|
           f.end_with?("/metanorma/iso/pdf_convert.rb")
         end
-        return File.expand_path("../../isodoc/iso", File.dirname(feature)) if feature
+        return File.expand_path("xsl", File.dirname(feature)) if feature
 
         spec = Gem.loaded_specs["metanorma-iso"]
-        spec ? File.join(spec.full_gem_path, "lib", "isodoc", "iso") : nil
+        spec ? File.join(spec.full_gem_path, "lib", "metanorma", "iso", "xsl") : nil
       end
     end
   end
