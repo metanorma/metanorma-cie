@@ -6,7 +6,7 @@ module Metanorma
       def initialize # rubocop:disable Lint/MissingSuper
         @short = :cie
         @input_format = :asciidoc
-        @asciidoctor_backend = :cie
+        @converter_backend = :cie
       end
 
       def output_formats
