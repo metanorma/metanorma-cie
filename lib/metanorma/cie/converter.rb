@@ -1,4 +1,3 @@
-require "asciidoctor"
 require "metanorma-iso"
 require "pubid/cie"
 

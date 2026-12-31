@@ -1,4 +1,3 @@
-require "asciidoctor" unless defined? Asciidoctor::Converter
 require "pubid/cie"
 require "metanorma/iso"
 require "metanorma/cie"
