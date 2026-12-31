@@ -22,8 +22,13 @@ module Metanorma
           root.bibliography.references ||= []
 
           # Resolve the bibliography entries before the body is built, so a
-          # term source can read the cited item's identifier.
+          # term source can read the cited item's identifier, and number the
+          # bibliography in its sorted order before citations render their
+          # citeas identifiers.
+          @eref_status_noted = {}
+          @bibliography_orders = {}.compare_by_identity
           prefetch_bibliography(body)
+          presort_bibliography(body)
 
           blocks = Array(body).reject do |node|
             comment?(node) || document_title?(node)
